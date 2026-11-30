@@ -2659,6 +2659,9 @@ rede interna, então nada mais muda.
 Às vezes é porta ocupada de fato: em 07/10/2026 era o `MTAgentService` (MiniTool ShadowMaker, inicia com o
 Windows). `Get-NetTCPConnection -LocalPort 8080` mostra o processo; `Stop-Service MTAgentService` (administrador)
 libera, e `docker compose up -d app-api web` sobe os dois (o web depende do app-api e não sobe sozinho).
+Voltou a acontecer em 29/11/2026, quando a app-api ficou parada alguns minutos (`docs/planos/PLANO_AJUSTES_MULTIPLAS_IA.md`,
+E4), e o Guilherme **desinstalou o MiniTool ShadowMaker** no mesmo dia: o serviço não existe mais e a 8080 ficou só com
+o Docker. Se a porta voltar a ser recusada, a causa provável é a faixa de exclusão do WinNAT (acima).
 
 ### Egress bloqueado
 A política da organização bloqueia, entre outros: `repo.maven.apache.org`

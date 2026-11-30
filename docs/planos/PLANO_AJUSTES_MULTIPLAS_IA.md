@@ -1,7 +1,7 @@
 # Activest — Plano de ajustes depois do uso de múltiplas IAs
 
-> Fase: **Implementation, Testing e Review concluídos em 29/11/2026; Commit com o Guilherme** — D1–D7 respondidas e
-> plano aprovado ("pode seguir para a próxima etapa"). E0–E7 feitas; E8: limpeza feita e mensagem de commit sugerida.
+> Fase: **Encerrado em 29/11/2026** — as etapas E0–E8 feitas; escopo declarado resolvido pelo Guilherme, que faz as
+> operações de git (commit e PR da `TRACK_01-ajustes_multiplas_ia` para a `develop`). D1–D7 respondidas.
 > Origem: ESCOPO "Ajustes Activest depois do uso de multiplas IA" (29/11/2026), aberto a partir das DÚVIDAS do mesmo
 > dia. Entre 20 e 22/11/2026 o projeto foi trabalhado por outra conta (gateway — ESCOPO "Melhoria Activest ponytail",
 > escopos A a D), com resultado insatisfatório. A `develop` voltou ao PR #23 em 29/11/2026, e só ficaram as alterações
@@ -365,3 +365,5 @@ pequeno, ou item no `PENDENCIAS.md`, com a sua decisão.
 | 29/11/2026 | E4 — fotografias (D6) | a comparação foto × linha recalculada de `/goals/{id}/history` (S3, passo 5) **não serve**: as diferenças aparecem também em 16–19/11, antes da outra conta, porque a linha usa os dados e as janelas de hoje (preços, índices que chegaram depois, janela móvel) e, em parte das metas, mede outra grandeza que o indicador da foto. Trocada por uma prova limpa: as 18 fotografias de 29/11 tiradas às 21:22 pelo código desfeito foram guardadas e a `GOALS_SNAPSHOT` (rodada 629, `SUCCEEDED`) refez o dia com o código certo — 10 iguais e 8 com diferença pequena (PAT-1 R$ 93.487,49 → R$ 93.528,14; RNT/RIS/ALO até 0,05 p.p.), explicada pelo fechamento do BTC de 21:50, posterior à foto antiga. Nada indica que o código desfeito calculava diferente; as fotografias de 21 a 28/11 ficam (D6 = a) e a de 29/11 já é a do código certo |
 | 29/11/2026 | E6 | conferência da KLBN4 no navegador e pela API feita (ver E4): sem achado novo além do 52.1 |
 | 29/11/2026 | E8 | arquivos de medição apagados (`.claude/logs/v25/`, com a permissão de exclusão da pasta); scripts e planilhas temporários fora do repositório apagados. Conferência final só de leitura (`git status`, `git diff`) e mensagem sugerida |
+| 29/11/2026 | Encerramento | escopo declarado resolvido pelo Guilherme ("escopo resolvido, feche que faço o PR"); commit e PR com ele |
+| 29/11/2026 | Pós-encerramento | o Guilherme desinstalou o MiniTool ShadowMaker (o `MTAgentService` não existe mais; a 8080 só com o Docker, conferido); nota em "Porta 8080 sequestrada pelo WinNAT" do `Claude.md` |
