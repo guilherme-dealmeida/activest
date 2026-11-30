@@ -43,7 +43,8 @@ import java.util.concurrent.locks.ReentrantLock;
  *   <li>Data-com = o último pregão antes da ex-date (série {@code MASSIVE}; sem pregão carregado, o dia útil anterior)
  *   — D5. Pagamento = {@code pay_date}; aprovação = {@code declaration_date} (D6).</li>
  *   <li>Tipo DIVIDENDO, com o tipo da fonte no {@code label} (D4). O evento é casado pelo id da fonte
- *   ({@code source_ref}): uma correção de valor ou de data atualiza o mesmo evento, sem duplicar.</li>
+ *   ({@code source_ref}): uma correção de valor ou de data atualiza o mesmo evento, sem duplicar; se ela muda a
+ *   chave (data-com ou valor), o evento leva a próxima parcela ({@code seq}) livre da chave nova.</li>
  *   <li>Desdobramento → {@code asset_stock_events} (D9): razão = para ÷ de; maior que 1 = DESDOBRAMENTO com fator
  *   (razão − 1) × 100; menor = GRUPAMENTO com a razão.</li>
  *   <li>Ativos que mudaram avisam a carteira ({@code CatalogChange.PROVENTOS}): a app-api gera os proventos em dólar.</li>
@@ -65,7 +66,7 @@ public class ForeignCorporateEventsService {
             """;
     private static final String UPDATE_CASH = """
             UPDATE asset_cash_events SET asset_id = ?, label = ?, data_com = ?, payment_date = ?, value_per_share = ?,
-                                         approved_on = ?, fetched_at = NOW()
+                                         approved_on = ?, seq = COALESCE(CAST(? AS SMALLINT), seq), fetched_at = NOW()
             WHERE id = ?
             """;
     private static final String INSERT_SPLIT = """
@@ -259,8 +260,16 @@ public class ForeignCorporateEventsService {
                     c.unchanged++;
                     continue;
                 }
+                // A parcela (seq) e da chave (ativo, data-com, valor). A correcao que muda a chave leva a proxima parcela
+                // livre da chave nova: manter a antiga batia na unicidade quando a chave nova ja tinha aquela parcela, e o
+                // lote inteiro abortava (STRC, provento por dia corrido: ex-dates de sexta a segunda caem na mesma
+                // data-com — docs/planos/PLANO_AJUSTES_MULTIPLAS_IA.md, D.8). Sem mudar a chave, a parcela fica.
+                boolean sameKey = old.assetId() == asset.id() && old.dataCom().equals(dataCom)
+                        && old.value().compareTo(value) == 0;
+                Short seq = sameKey ? null
+                        : (short) (int) existing.seqByKey().merge(key(asset.id(), dataCom, value), 1, Integer::sum);
                 updates.add(new Object[]{asset.id(), label, Date.valueOf(dataCom), sqlDate(d.payDate()), value,
-                        sqlDate(d.declarationDate()), old.id()});
+                        sqlDate(d.declarationDate()), seq, old.id()});
                 existing.byRef().put(d.id(), new Row(old.id(), asset.id(), label, dataCom, d.payDate(), value,
                         d.declarationDate()));
                 changed.add(asset.id());

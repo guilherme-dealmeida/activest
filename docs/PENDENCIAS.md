@@ -2,7 +2,7 @@
 
 Levantado em 15/09/2026. Secao 1 resolvida no mesmo dia. Cada item foi conferido
 no codigo antes de entrar aqui.
-Ultima atualizacao: 20/11/2026 — secao 51 (melhoria do front-end, docs/planos/PLANO_FRONT_DESIGN.md). Antes: 18/11/2026 — secao 50 (eventos do papel em Transacoes,
+Ultima atualizacao: 29/11/2026 — secao 52 (ajustes depois do uso de multiplas IAs, docs/planos/PLANO_AJUSTES_MULTIPLAS_IA.md). Antes: 20/11/2026 — secao 51 (melhoria do front-end, docs/planos/PLANO_FRONT_DESIGN.md). Antes: 18/11/2026 — secao 50 (eventos do papel em Transacoes,
 docs/planos/PLANO_EVENTOS_TRANSACOES.md). Antes: 12/11/2026 — secao 48 (curva de juros do Tesouro, docs/planos/PLANO_JUROS_FUTUROS.md) e secao 49
 (propostas levantadas em duvidas, ainda sem escopo). Antes: 31/10/2026 — secao 43 (integracoes genericas e Binance Stocks, docs/planos/PLANO_INTEGRACOES.md);
 35.7 e 37.5 resolvidos; 17.1 resolvido; 38.1 em parte (importacao de operacoes em USD da Binance). Antes: 29/10/2026, noite — secao 42 (performance das listagens, docs/planos/PLANO_PERFORMANCE.md: compressao,
@@ -1734,6 +1734,15 @@ tabela como placa), nao da familia tipografica.
 tabela; os numeros grandes de card (Dashboard, Metas) levam `tabular-nums` na classe. O que ainda nao tem e o
 numero dentro de texto corrido (o "R$ 280,73" ao lado da porcentagem, por exemplo) — irrelevante para a leitura, e
 cada caso e uma excecao.
+
+## 52. AJUSTES DEPOIS DO USO DE MULTIPLAS IAS (docs/planos/PLANO_AJUSTES_MULTIPLAS_IA.md, 29/11/2026)
+
+**52.1 Data ex dos eventos do exterior pelo calendario da B3.** `AppliedStockEvent.exDateOf` (pregao seguinte a
+data-com, pelo `BusinessCalendar`, que e o calendario da B3) vale para todo evento do papel: a linha do extrato de
+Transacoes ("Evento EUA") e o aviso "evento aplicado" da abertura do dia mostram, num feriado brasileiro (20/11,
+Carnaval, Corpus Christi...) ou americano (4 de julho, Thanksgiving...), um dia diferente da data ex da bolsa dos EUA.
+So exibicao: a posicao aplica o evento pela data-com, sem usar a data ex. Achado na revisao da bonificacao (E6).
+Corrigir pede o calendario da NYSE (feriados dos EUA) e escolher o calendario pela regiao do ativo.
 
 ## ORDEM SUGERIDA
 
