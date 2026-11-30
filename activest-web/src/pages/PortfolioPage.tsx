@@ -422,7 +422,7 @@ const COLUMNS: Column[] = [
     visible: showSold,
     render: (a) => (a.soldPrincipal != null && a.totalSold > 0
       ? (
-        <span className="cursor-help underline decoration-dotted decoration-gray-500 underline-offset-2"
+        <span className="cursor-help underline decoration-dotted decoration-content-4 underline-offset-2"
           title={`Principal: ${formatCurrency(a.soldPrincipal)} · Rendimento: ${formatCurrency(a.totalSold - a.soldPrincipal)}`}>
           {formatCurrency(a.totalSold)}
         </span>

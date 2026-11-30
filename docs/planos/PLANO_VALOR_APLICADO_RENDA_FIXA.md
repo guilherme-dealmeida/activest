@@ -225,3 +225,7 @@ Rentabilidade (TWR, XIRR, patrimônio), IR. Tesouro, ações, FIIs, fundos e cri
   item 4 do Fluxo corrigido — D7 —, "Valor aplicado da renda fixa", Carteira, endpoint, contagem dos testes) e
   `README.md`. `PENDENCIAS.md` sem item novo: os itens 2 a 5 da conciliação são lançamento ou decisão já tomada.
 - 19/11/2026 — Review do Guilherme sem observações; escopo encerrado. As operações de git ficam com ele.
+- 29/11/2026 — A branch `TRACK_01-valor_aplicado_rf` não tinha ido para a `develop` (sem PR). Entrou pelo escopo
+  "Ajustes Activest depois do uso de múltiplas IAs" (`docs/planos/PLANO_AJUSTES_MULTIPLAS_IA.md`, D2/S7): merge feito
+  pelo Guilherme, um conflito (cabeçalho do `Claude.md`) e o sublinhado da dica do RESGATADO no token do tema
+  (`decoration-content-4`: a paleta crua do Tailwind saiu no PR #23). Bateria da branch sozinha verde em 29/11/2026.

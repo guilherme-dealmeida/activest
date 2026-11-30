@@ -7,6 +7,8 @@
 > **listagem de preço médio** demoram mais que as outras telas; saber se há problema sistêmico e melhorar o tempo
 > de espera das duas requisições.
 > Objetivo: achar a causa (não o sintoma) e baixar o tempo das duas listagens sem mudar nenhum número na tela.
+> Adendo (29/11/2026): a aba FIIs da listagem ganhou a **V25** (`idx_fii_monthly_listing`, último informe de cada
+> fundo sem ordenar a tabela) — `docs/planos/PLANO_AJUSTES_MULTIPLAS_IA.md`, D.2 e S1.
 
 ---
 

@@ -136,6 +136,39 @@ class ForeignCorporateEventsIT extends IntegrationTestBase {
     }
 
     @Test
+    @DisplayName("Correção que muda a chave para uma data-com já ocupada leva a próxima parcela livre, sem quebrar a rodada")
+    void correctionOntoTakenKey() {
+        // provento por dia corrido (STRC, 11/2026): ex sábado 31/10 e segunda 02/11 caem na data-com 30/10, parcelas 1 e
+        // 2; o de sexta 30/10 cai em 29/10
+        month(dividend("E1", "ZZKO", "2026-10-31", "0.03", "USD"),
+                dividend("E2", "ZZKO", "2026-11-02", "0.03", "USD"),
+                dividend("E3", "ZZKO", "2026-10-30", "0.03", "USD"));
+        assertThat(service.importMonths(NOV, NOV, true, "teste").inserted()).isEqualTo(3);
+
+        // a fonte corrige a ex-date do E3 para domingo 01/11: data-com 30/10, chave (30/10, 0,03) já com as parcelas 1
+        // e 2 — manter a parcela 1 batia em uk_asset_cash_events e abortava o lote (PLANO_AJUSTES_MULTIPLAS_IA, D.8)
+        month(dividend("E1", "ZZKO", "2026-10-31", "0.03", "USD"),
+                dividend("E2", "ZZKO", "2026-11-02", "0.03", "USD"),
+                dividend("E3", "ZZKO", "2026-11-01", "0.03", "USD"));
+        ForeignCorporateEventsService.Result r = service.importMonths(NOV, NOV, true, "teste");
+
+        assertThat(r.updated()).isEqualTo(1);
+        assertThat(r.unchanged()).isEqualTo(2);
+        assertThat(r.inserted()).isZero();
+        assertThat(jdbc.queryForList("""
+                SELECT e.source_ref, e.data_com, e.seq FROM asset_cash_events e JOIN assets a ON a.id = e.asset_id
+                WHERE a.ticker = 'ZZKO' AND e.source = 'MASSIVE' ORDER BY e.seq""")).satisfies(list -> {
+            assertThat(list).hasSize(3);
+            assertThat(list).allSatisfy(e -> assertThat(e.get("data_com")).hasToString("2026-10-30"));
+            assertThat(list).extracting(e -> ((Number) e.get("seq")).intValue()).containsExactly(1, 2, 3);
+            assertThat(list.get(2).get("source_ref")).isEqualTo("E3");
+        });
+
+        // a mesma resposta de novo: nada muda
+        assertThat(service.importMonths(NOV, NOV, true, "teste").unchanged()).isEqualTo(3);
+    }
+
+    @Test
     @DisplayName("Desdobramento 1→2 = DESDOBRAMENTO 100; grupamento 10→1 = GRUPAMENTO 0,1; data-com pelo pregão anterior")
     void splits() {
         month();

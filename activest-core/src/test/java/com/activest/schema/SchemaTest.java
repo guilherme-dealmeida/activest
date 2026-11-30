@@ -25,11 +25,16 @@ class SchemaTest extends JpaTestBase {
     }
 
     @Test
-    @DisplayName("Flyway roda ate a V24 (V1-V6 consolidadas + contas novas da tela de Ativos + metas + moedas, proventos do exterior, euro, fundos de investimento, ticker por tipo, origem da inativacao, estrutura do exterior, tarefas do catalogo do exterior e dos deslistados, o indice do ticker o preco diario do exterior, a carga retroativa, os proventos do exterior, as cores dos tipos, o tamanho da tela e a curva de juros do Tesouro) e o schema valida contra as entidades")
+    @DisplayName("Flyway roda ate a V25 (V1-V6 consolidadas + contas novas da tela de Ativos + metas + moedas, proventos do exterior, euro, fundos de investimento, ticker por tipo, origem da inativacao, estrutura do exterior, tarefas do catalogo do exterior e dos deslistados, o indice do ticker o preco diario do exterior, a carga retroativa, os proventos do exterior, as cores dos tipos, o tamanho da tela, a curva de juros do Tesouro e o indice do ultimo informe de FII) e o schema valida contra as entidades")
     void appliedMigrations() {
         Number version = (Number) em.createNativeQuery(
             "SELECT MAX(CAST(version AS NUMERIC)) FROM flyway_schema_history WHERE success").getSingleResult();
-        assertThat(version.intValue()).isEqualTo(24);
+        assertThat(version.intValue()).isEqualTo(25);
+        // V25 (PLANO_AJUSTES_MULTIPLAS_IA, S1): o ultimo informe de cada FII sai do indice, sem ordenar a tabela;
+        // o indice parcial de proventos da listagem nao existe (seria copia do idx_asset_cash_events_asset_date)
+        assertThat(count("pg_indexes WHERE tablename = 'fii_monthly' AND indexname = 'idx_fii_monthly_listing' "
+            + "AND indexdef LIKE '%reference_month DESC%'")).isEqualTo(1);
+        assertThat(count("pg_indexes WHERE indexname = 'idx_asset_cash_events_listing'")).isZero();
         // V24 (PLANO_JUROS_FUTUROS): as 9 series da curva de juros do Tesouro, fonte TESOURO, % a.a.
         assertThat(count("market_indices WHERE source = 'TESOURO' AND unit = 'PCT_ANO' AND periodicity = 'DIARIA'"))
             .isEqualTo(9);
